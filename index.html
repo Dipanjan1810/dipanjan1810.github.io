@@ -55,8 +55,8 @@ img{display:block}
 .nav .g{align-items:center;min-height:56px}
 .brand{grid-column:1/5;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;display:flex;gap:12px;min-height:44px;align-items:center}
 .brand i{width:10px;height:10px;background:var(--b);display:block}
-.nav ul{grid-column:5/10;list-style:none;display:flex;gap:26px}
-.nav ul a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav ul{grid-column:5/10;list-style:none;display:flex;gap:14px;margin:0 -6px}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 .nav ul a:hover{color:var(--b)}
 
 /* ---------- tiles with editor crop marks + live timecode ---------- */
@@ -72,12 +72,12 @@ img{display:block}
   linear-gradient(#fff,#fff) 100% 0/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 0/1.5px 14px no-repeat,
   linear-gradient(#fff,#fff) 0 100%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 0 100%/1.5px 14px no-repeat,
   linear-gradient(#fff,#fff) 100% 100%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 100%/1.5px 14px no-repeat}
-.t .tcode{position:absolute;left:12px;bottom:12px;z-index:3;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 6px;line-height:1}
+.t .tcode{position:absolute;left:12px;bottom:12px;z-index:3;font-family:var(--mono);font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:3px 6px;line-height:1}
 .t .play{position:absolute;right:12px;bottom:12px;z-index:3;width:30px;height:30px;display:grid;place-items:center;background:var(--b);color:var(--on-b);transform:scale(.85);opacity:0;transition:opacity .15s,transform .15s}
 .t .play svg{width:10px;height:10px}
 .t:hover .play,.t:focus-visible .play{opacity:1;transform:none}
 @media (hover:none){.t .play{opacity:1;transform:none}}
-.t .c{display:flex;flex-wrap:wrap;gap:0 8px;padding-top:6px;border-top:1px solid var(--ink);margin-top:6px;font-size:11px;line-height:1.3;font-weight:500;text-transform:uppercase;letter-spacing:.03em;min-width:0}
+.t .c{display:flex;flex-wrap:wrap;gap:0 8px;padding-top:6px;border-top:1px solid var(--ink);margin-top:6px;font-size:12px;line-height:1.3;font-weight:500;text-transform:uppercase;letter-spacing:.03em;min-width:0}
 .t .c b{font-weight:800;color:var(--b)}
 .t .c .r{margin-left:auto;font-weight:800}
 .t .tt{display:block;flex-basis:100%;text-transform:none;letter-spacing:-.01em;font-size:14px;font-weight:600;line-height:1.2;margin-top:2px}
@@ -109,7 +109,7 @@ h1{font-weight:800;font-size:clamp(2.4rem,4.7vw,5.8rem);line-height:1.02;letter-
 .ticker ul{display:flex;list-style:none;flex-shrink:0}
 .ticker li{display:flex;align-items:center;gap:14px;padding:14px 22px;font-weight:600;font-size:15px;white-space:nowrap;border-right:1px solid rgba(var(--on-b-rgb),.28)}
 .ticker li b{font-weight:800;font-size:18px;letter-spacing:-.02em}
-.ticker li .tc{opacity:.75;font-size:11px}
+.ticker li .tc{opacity:.75;font-size:12px}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* sections */
 section{position:relative;z-index:1}
@@ -138,7 +138,7 @@ section{position:relative;z-index:1}
 .chips button+button{border-left:1px solid var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .chips button:not([aria-pressed=true]):hover{background:var(--b);color:var(--on-b)}
-.chips .n{font-family:var(--mono);font-size:11px;opacity:.6;margin-left:6px;font-weight:400}
+.chips .n{font-family:var(--mono);font-size:12px;opacity:.6;margin-left:6px;font-weight:400}
 .hd,.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
 .hd{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0}
 .idx{list-style:none}
@@ -287,7 +287,7 @@ html[data-theme=dark] .logos img{filter:brightness(0)}
 .node .tc{color:var(--b)}
 .node b{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .node .tool{grid-column:2/3;font-family:var(--mono);font-size:12px;color:var(--mute)}
-.node .out{grid-column:3/4;grid-row:1/3;align-self:center;font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+.node .out{grid-column:3/4;grid-row:1/3;align-self:center;font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
 .node.on button{background:var(--b);border-color:var(--b);color:var(--on-b)}
 .node.on .tc,.node.on .tool,.node.on .out{color:var(--on-b)}
 .node p{display:none;font-size:14px;line-height:1.4;padding:2px 12px 8px 50px;color:var(--body)}
@@ -369,7 +369,7 @@ html:has(dialog[open]){overflow:hidden}
 .js .rv.in{opacity:1;transform:none}
 /* ---------- responsive ---------- */
 @media (max-width:900px){.nav ul li:first-child{display:none}}
-@media (max-width:1100px){.nav ul{gap:16px;grid-column:4/10;justify-content:flex-end}.nav ul a{font-size:13px}.nav-r{grid-column:10/13}.theme span{display:none}.theme{padding:0;width:44px;justify-content:center}.case .cm{grid-column:1/6}.case .cb{grid-column:6/13}.stack{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.nav ul{gap:4px;grid-column:4/10;justify-content:flex-end}.nav ul a{font-size:13px}.nav-r{grid-column:10/13}.theme span{display:none}.theme{padding:0;width:44px;justify-content:center}.case .cm{grid-column:1/6}.case .cb{grid-column:6/13}.stack{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:1000px){.gv .t{grid-column:span 4}.paths{grid-template-columns:1fr}.path{min-height:0}.proc{grid-template-columns:repeat(2,1fr)}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--soft);margin-top:8px}}
 @media (hover:none),(max-width:760px){
  .hd{display:none}
@@ -390,7 +390,12 @@ html:has(dialog[open]){overflow:hidden}
  :root{--g:8px;--pad:16px}
  .gl>div,.g,.hd,.gv,.lb-in{grid-template-columns:repeat(6,minmax(0,1fr))}
  .gl i:nth-child(n+7){display:none}
- .nav ul{display:none}
+ html{scroll-padding-top:112px}
+ .nav .g{grid-template-rows:56px auto}
+ .brand,.nav-r{grid-row:1}
+ .nav ul{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0;border-top:1px solid var(--soft);overflow-x:auto;scrollbar-width:none}
+ .nav ul::-webkit-scrollbar{display:none}
+ .nav ul a{font-size:13px}
  .brand{grid-column:1/3;font-size:16px;gap:8px;white-space:nowrap}
  .nav-r{grid-column:3/7}
  .theme span{display:none}
@@ -407,6 +412,7 @@ html:has(dialog[open]){overflow:hidden}
  .hv .sm{grid-column:span 2}
  .hv .t .c .r{display:none}
  .m-sub{display:grid!important}
+ .hero .m-sub{margin:0 0 18px}
  .sh .no{grid-column:1/2}.sh h2{grid-column:2/7}.sh .aside{display:none}
  .sec{padding-top:48px}
  .path{padding:20px 16px}
@@ -485,11 +491,11 @@ html:has(dialog[open]){overflow:hidden}
         <div class="row-btns"><a class="btn" href="#contact">Start a project <span class="arrow">&rarr;</span></a><a class="btn line" href="#work"><span>See all <span class="nWork">17</span> projects</span></a></div>
       </div>
     </div>
-    <div class="hv" id="hv"></div>
     <div class="m-sub">
       <p>CS engineer turned AI creative technologist. Launch films for Neeman's (4+ ROAS), boAt and U.S. Polo Assn.; 100+ Amazon images for Urban Forest.</p>
       <div class="row-btns"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="/Dipanjan-Dhar-Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;</a></div>
     </div>
+    <div class="hv" id="hv"></div>
   </div>
   <noscript><p class="lbl" style="margin-top:20px">Enable JavaScript to play the featured videos. Reel folder: <a href="https://drive.google.com/drive/u/0/folders/10UERgYKs4D0NEDW6wRyQq2Z-swEVwxWd">Google Drive</a></p></noscript>
 </section>
@@ -883,7 +889,7 @@ html:has(dialog[open]){overflow:hidden}
     let v = el._v;
     if (!v) {
       v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.src = el.dataset.preview; v._tc = el.querySelector('.tcode');
       v.addEventListener('playing', () => { v.classList.add('on'); playing.add(v); el.classList.add('is-playing'); });
