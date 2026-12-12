@@ -863,13 +863,13 @@ html:has(dialog[open]){overflow:hidden}
   function tcLoop() { playing.forEach(v => { if (v._tc) v._tc.textContent = tcode(v.currentTime); }); requestAnimationFrame(tcLoop); }
   if (allowPreview) requestAnimationFrame(tcLoop);
 
-  function tile(w, {auto = false, lazy = true, cls = ''} = {}) {
+  function tile(w, {auto = false, lazy = true, cls = '', n = ''} = {}) {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 't ' + cls;
     el.innerHTML =
       `<span class="m${w.img ? ' sq' : ''}"><img src="${esc(posterOf(w))}" alt="" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" width="540" height="${w.img ? 540 : 960}">` +
       (w.img ? (w.set ? `<span class="tcode">1 / ${w.set.length}</span>` : '') : `<span class="tcode">00:00:00:00</span>`) + `<span class="play">${playIco}</span></span>` +
-      `<span class="c"><b>${num(w)}</b><span>${esc(w.client)}</span><span class="r">${esc(w.badge || '')}</span><span class="tt">${esc(w.title)}</span></span>`;
+      `<span class="c"><b>${n || num(w)}</b><span>${esc(w.client)}</span><span class="r">${esc(w.badge || '')}</span><span class="tt">${esc(w.title)}</span></span>`;
     el.setAttribute('aria-label', `${w.img ? 'View' : 'Watch'}: ${w.title}, ${w.client}`);
     fixPoster(el.querySelector('img'), w);
     el._w = w;
@@ -916,7 +916,7 @@ html:has(dialog[open]){overflow:hidden}
   const big = document.createElement('div'); big.className = 'big';
   const rest = document.createElement('div'); rest.className = 'rest';
   feat.forEach((w, i) => {
-    const t = tile(w, {auto: i === 0 ? true : 'band', lazy: i > 2, cls: i === 0 ? '' : (i < 3 ? 'md' : 'sm')});
+    const t = tile(w, {auto: i === 0 ? true : 'band', lazy: i > 2, cls: i === 0 ? '' : (i < 3 ? 'md' : 'sm'), n: String(i + 1).padStart(2, '0')});
     (i === 0 ? big : rest).appendChild(t);
     t.addEventListener('click', () => openLB(feat, i, t));
   });
