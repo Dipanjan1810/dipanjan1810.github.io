@@ -850,7 +850,7 @@ html:has(dialog[open]){overflow:hidden}
   const floatOK = () => matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)').matches;
   const allowPreview = !reduce && !saveData;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const num = w => String(WORK.indexOf(w) + 1).padStart(3, '0');
+  const num = w => String(WORK.indexOf(w) + 1).padStart(2, '0');
   const short = w => { const d = w.desc || ''; const k = d.indexOf('. '); return k > 0 ? d.slice(0, k + 1) : d; };
   const posterOf = w => w.img ? w.img : M + (w.poster || w.slug + '.jpg');
   const playIco = '<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
@@ -982,7 +982,7 @@ html:has(dialog[open]){overflow:hidden}
     b.setAttribute('aria-pressed', String(i === 0)); b.innerHTML = `${label}<span class="n">${String(n).padStart(2,'0')}</span>`;
     filtersEl.appendChild(b);
   });
-  function setCount() { countEl.textContent = `${String(current.length).padStart(3,'0')} / ${String(WORK.length).padStart(3,'0')} shown`; }
+  function setCount() { countEl.textContent = `${String(current.length).padStart(2,'0')} / ${String(WORK.length).padStart(2,'0')} shown`; }
   filtersEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     filtersEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -1057,7 +1057,7 @@ html:has(dialog[open]){overflow:hidden}
     const moreFill = more.length < 3 ? WORK.filter(x => x !== w && !more.includes(x)).slice(0, 3 - more.length) : [];
     const mm = more.concat(moreFill);
     pnl.innerHTML =
-      `<div class="lb-head"><span class="big">${inWork ? num(w) : String(i0 + 1).padStart(3, '0')}</span><div><span class="lbl">${esc(w.client)} · ${esc(TYPE[w.cat])}</span><h3>${esc(w.title)}</h3></div></div>` +
+      `<div class="lb-head"><span class="big">${inWork ? num(w) : String(i0 + 1).padStart(2, '0')}</span><div><span class="lbl">${esc(w.client)} · ${esc(TYPE[w.cat])}</span><h3>${esc(w.title)}</h3></div></div>` +
       (w.badge ? `<div class="lb-res"><b>${esc(w.badge)}</b><span>${esc(w.resNote || '')}</span></div>` : '') +
       `<p class="lb-desc">${esc(w.desc || '')}</p>` +
       (w.did ? `<div class="lb-sec"><span class="lbl">What I did</span><ol class="lb-did">${w.did.map(d => `<li>${esc(d)}</li>`).join('')}</ol></div>` : '') +
